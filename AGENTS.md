@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- All app data (characters, chats, memory, settings) lives in localStorage via `src/lib/store.ts` — the AI engine is offline/local, so the app stays offline-first.
+- The AI engine is called only through `getReply` in `src/lib/engine.ts` (OpenAI-compatible endpoint, simulated fallback) so the engine can be swapped without touching screens.
+- The AI controls the app through `<<comando>>{json}<</comando>>` blocks parsed by `parseReply`/`applyCommands`; keep `docs/ia/` in sync when adding tools.
+- UI copy is pt-BR.
